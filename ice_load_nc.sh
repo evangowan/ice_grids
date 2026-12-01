@@ -93,7 +93,7 @@ do
 	time_value=$(awk -v index_val=${index_val} '{if (NR==index_val+1) print $1}' temp/times.txt)
 	echo ${time_value}
 
-	gmt grdmath  temp/merge_rsl.nc?z[${index_val}]  temp/topo.nc ADD = temp/deform_topo_${index_val}.nc
+	gmt grdmath   temp/topo.nc temp/merge_rsl.nc?z[${index_val}] SUB = temp/deform_topo_${index_val}.nc
 	gmt grdmath temp/${ice_model}_thickness.nc?ice_thickness[${index_val}] temp/merge_rsl.nc?z[${index_val}] SUB temp/topo.nc ADD = temp/paleo_topo_${index_val}.nc
 
 	z_name="paleo_topography"
