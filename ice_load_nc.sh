@@ -94,7 +94,7 @@ do
 	echo ${time_value}
 
 	gmt grdmath  temp/merge_rsl.nc?z[${index_val}]  temp/topo.nc ADD = temp/deform_topo_${index_val}.nc
-	gmt grdmath temp/${ice_model}_thickness.nc?ice_thickness[${index_val}] temp/merge_rsl.nc?z[${index_val}] ADD temp/topo.nc ADD = temp/paleo_topo_${index_val}.nc
+	gmt grdmath temp/${ice_model}_thickness.nc?ice_thickness[${index_val}] temp/merge_rsl.nc?z[${index_val}] SUB temp/topo.nc ADD = temp/paleo_topo_${index_val}.nc
 
 	z_name="paleo_topography"
 	z_long_name="topography accounting for ice thickness, sea level change and deformation"
